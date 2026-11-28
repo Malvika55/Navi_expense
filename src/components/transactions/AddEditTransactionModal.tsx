@@ -6,6 +6,8 @@ import { useExpenses } from '../../context/ExpenseContext';
 import { generateReferenceId } from '../../lib/formatters';
 import { CategoryIcon } from '../common/CategoryIcon';
 
+const DEFAULT_BANK_ACCOUNT = 'Bank of Maharashtra - 7399';
+
 interface AddEditTransactionModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -28,7 +30,7 @@ export const AddEditTransactionModal: React.FC<AddEditTransactionModalProps> = (
   const [date, setDate] = useState<string>('');
   const [time, setTime] = useState<string>('');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('UPI');
-  const [bankName, setBankName] = useState<string>('HDFC Bank •• 4912');
+  const [bankName, setBankName] = useState<string>(DEFAULT_BANK_ACCOUNT);
   const [notes, setNotes] = useState<string>('');
   const [error, setError] = useState<string>('');
 
@@ -46,7 +48,7 @@ export const AddEditTransactionModal: React.FC<AddEditTransactionModalProps> = (
       setDate(transactionToEdit.date);
       setTime(transactionToEdit.time);
       setPaymentMethod(transactionToEdit.payment_method);
-      setBankName(transactionToEdit.bank_name || 'HDFC Bank •• 4912');
+      setBankName(transactionToEdit.bank_name || DEFAULT_BANK_ACCOUNT);
       setNotes(transactionToEdit.notes || '');
     } else {
       const now = new Date();
@@ -56,7 +58,7 @@ export const AddEditTransactionModal: React.FC<AddEditTransactionModalProps> = (
       setDate(now.toISOString().split('T')[0]);
       setTime(now.toTimeString().slice(0, 5));
       setPaymentMethod('UPI');
-      setBankName('HDFC Bank •• 4912');
+      setBankName(DEFAULT_BANK_ACCOUNT);
       setNotes('');
       // Set first matching category
       const defaultCat = categories.find((c) => c.type === defaultType);
@@ -98,6 +100,7 @@ export const AddEditTransactionModal: React.FC<AddEditTransactionModalProps> = (
     }
 
     const selectedCat = categories.find((c) => c.id === categoryId);
+    const bankAccount = bankName.trim() || DEFAULT_BANK_ACCOUNT;
 
     if (transactionToEdit) {
       await updateTransaction({
@@ -110,7 +113,7 @@ export const AddEditTransactionModal: React.FC<AddEditTransactionModalProps> = (
         date,
         time,
         payment_method: paymentMethod,
-        bank_name: bankName,
+        bank_name: bankAccount,
         notes: notes.trim(),
       });
     } else {
@@ -123,7 +126,7 @@ export const AddEditTransactionModal: React.FC<AddEditTransactionModalProps> = (
         date,
         time,
         payment_method: paymentMethod,
-        bank_name: bankName,
+        bank_name: bankAccount,
         reference_id: generateReferenceId(),
         notes: notes.trim(),
         status: 'COMPLETED',
@@ -322,7 +325,7 @@ export const AddEditTransactionModal: React.FC<AddEditTransactionModalProps> = (
               type="text"
               value={bankName}
               onChange={(e) => setBankName(e.target.value)}
-              placeholder="e.g. HDFC Bank •• 4912"
+              placeholder={DEFAULT_BANK_ACCOUNT}
               className="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800/90 border border-gray-200 dark:border-gray-700 text-xs font-semibold text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-brand-500"
             />
           </div>

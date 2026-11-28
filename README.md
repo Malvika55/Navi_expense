@@ -8,7 +8,7 @@
 
 - **Navi-Inspired UI/UX**: Clean minimalist aesthetic, deep purple and violet accent colors (`#6339F5`), rounded cards, smooth transitions, and authentic UPI transaction history passbook.
 - **Navi UPI Transaction History**:
-  - Chronological transaction list grouped by date (**Today**, **Yesterday**, and past dates).
+  - Chronological transaction list grouped by calendar date (e.g. **28 Nov 2026**).
   - Prominent amount styling with vibrant green (`+₹1,500.00`) for income/credits and neutral dark (`-₹485.00`) for expenses.
   - Authentic UPI transaction details receipt sheet with copyable reference ID (`UPI/2026/...`), bank account info, category, and remarks.
   - Search by keyword/merchant, filter by Date Range, Transaction Type, Category, and Payment Method.

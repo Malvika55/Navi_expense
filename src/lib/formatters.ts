@@ -1,4 +1,4 @@
-import { format, isToday, isYesterday, parseISO } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 
 /**
  * Format currency in Indian numbering system (e.g. ₹1,45,200 or ₹450)
@@ -19,13 +19,11 @@ export function formatINR(amount: number, showDecimals: boolean = false): string
 }
 
 /**
- * Format human-readable date grouped like Navi UPI (Today, Yesterday, or 04 Nov 2026)
+ * Format a human-readable transaction group date (e.g. 28 Nov 2026)
  */
 export function formatGroupDate(dateStr: string): string {
   try {
     const date = parseISO(dateStr);
-    if (isToday(date)) return 'Today';
-    if (isYesterday(date)) return 'Yesterday';
     return format(date, 'dd MMM yyyy');
   } catch {
     return dateStr;
