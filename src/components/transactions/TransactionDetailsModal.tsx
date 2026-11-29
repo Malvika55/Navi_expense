@@ -3,8 +3,6 @@ import {
   CheckCircle2,
   Copy,
   Check,
-  Edit3,
-  Trash2,
   Share2,
   Building2,
   Calendar,
@@ -22,16 +20,12 @@ interface TransactionDetailsModalProps {
   transaction: Transaction | null;
   isOpen: boolean;
   onClose: () => void;
-  onEdit: (tx: Transaction) => void;
-  onDelete: (id: string) => void;
 }
 
 export const TransactionDetailsModal: React.FC<TransactionDetailsModalProps> = ({
   transaction,
   isOpen,
   onClose,
-  onEdit,
-  onDelete,
 }) => {
   const { categories } = useExpenses();
   const [copiedRef, setCopiedRef] = useState(false);
@@ -162,22 +156,11 @@ export const TransactionDetailsModal: React.FC<TransactionDetailsModalProps> = (
           )}
         </div>
 
-        {/* Action Buttons: Edit, Delete, Share */}
-        <div className="w-full flex items-center gap-2">
-          <button
-            onClick={() => {
-              onClose();
-              onEdit(transaction);
-            }}
-            className="flex-1 py-2.5 px-3 rounded-2xl bg-brand-50 hover:bg-brand-100 text-brand-700 dark:bg-brand-950/60 dark:hover:bg-brand-900 dark:text-brand-300 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors border border-brand-200 dark:border-brand-800/40"
-          >
-            <Edit3 size={15} />
-            <span>Edit</span>
-          </button>
-
+        {/* Action Buttons */}
+        <div className="w-full flex items-center">
           <button
             onClick={handleShareReceipt}
-            className="flex-1 py-2.5 px-3 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-200 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+            className="w-full py-2.5 px-3 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-200 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
           >
             {copiedShare ? (
               <>
@@ -190,17 +173,6 @@ export const TransactionDetailsModal: React.FC<TransactionDetailsModalProps> = (
                 <span>Share</span>
               </>
             )}
-          </button>
-
-          <button
-            onClick={() => {
-              onClose();
-              onDelete(transaction.id);
-            }}
-            className="p-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 dark:text-rose-400 transition-colors border border-rose-200 dark:border-rose-900/30"
-            title="Delete Transaction"
-          >
-            <Trash2 size={16} />
           </button>
         </div>
       </div>

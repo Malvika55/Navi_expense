@@ -9,7 +9,6 @@ import { MiniBreakdownChart } from './MiniBreakdownChart';
 import { SmartInsightsBanner } from './SmartInsightsBanner';
 import { TransactionItem } from '../transactions/TransactionItem';
 import { TransactionDetailsModal } from '../transactions/TransactionDetailsModal';
-import { AddEditTransactionModal } from '../transactions/AddEditTransactionModal';
 import { Transaction, TransactionType } from '../../types';
 import { Modal } from '../common/Modal';
 import { formatINR } from '../../lib/formatters';
@@ -113,14 +112,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
         transaction={selectedTx}
         isOpen={Boolean(selectedTx)}
         onClose={() => setSelectedTx(null)}
-        onEdit={() => {
-          setSelectedTx(null);
-          onNavigateTab('transactions');
-        }}
-        onDelete={() => {
-          setSelectedTx(null);
-          onNavigateTab('transactions');
-        }}
       />
 
       {/* Adjust Monthly Budget Modal */}

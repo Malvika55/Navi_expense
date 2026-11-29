@@ -5,8 +5,6 @@ import { useExpenses } from '../../context/ExpenseContext';
 import { TransactionFilterBar, FilterState } from './TransactionFilterBar';
 import { TransactionGroup } from './TransactionGroup';
 import { TransactionDetailsModal } from './TransactionDetailsModal';
-import { AddEditTransactionModal } from './AddEditTransactionModal';
-import { ConfirmDialog } from '../common/ConfirmDialog';
 import { exportTransactionsToCSV } from '../../lib/exportUtils';
 
 interface TransactionListProps {
@@ -14,7 +12,7 @@ interface TransactionListProps {
 }
 
 export const TransactionList: React.FC<TransactionListProps> = ({ onOpenAddModal }) => {
-  const { transactions, deleteTransaction, selectedMonth } = useExpenses();
+  const { transactions, selectedMonth } = useExpenses();
 
   // Filters State
   const [filters, setFilters] = useState<FilterState>({
@@ -28,9 +26,6 @@ export const TransactionList: React.FC<TransactionListProps> = ({ onOpenAddModal
 
   // Modal states
   const [selectedTx, setSelectedTx] = useState<Transaction | null>(null);
-  const [txToEdit, setTxToEdit] = useState<Transaction | null>(null);
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
 
   const handleResetFilters = () => {
     setFilters({
@@ -129,19 +124,6 @@ export const TransactionList: React.FC<TransactionListProps> = ({ onOpenAddModal
     });
   }, [groupedTransactions, filters.sortBy]);
 
-  const handleEditClick = (tx: Transaction) => {
-    setSelectedTx(null);
-    setTxToEdit(tx);
-    setIsEditModalOpen(true);
-  };
-
-  const handleDeleteConfirm = async () => {
-    if (deleteConfirmId) {
-      await deleteTransaction(deleteConfirmId);
-      setDeleteConfirmId(null);
-    }
-  };
-
   return (
     <div className="space-y-4">
       {/* Header bar with Export action */}
@@ -233,30 +215,6 @@ export const TransactionList: React.FC<TransactionListProps> = ({ onOpenAddModal
         transaction={selectedTx}
         isOpen={Boolean(selectedTx)}
         onClose={() => setSelectedTx(null)}
-        onEdit={handleEditClick}
-        onDelete={(id) => setDeleteConfirmId(id)}
-      />
-
-      {/* Add / Edit Transaction Modal */}
-      <AddEditTransactionModal
-        isOpen={isEditModalOpen}
-        onClose={() => {
-          setIsEditModalOpen(false);
-          setTxToEdit(null);
-        }}
-        transactionToEdit={txToEdit}
-      />
-
-      {/* Delete Confirmation Dialog */}
-      <ConfirmDialog
-        isOpen={Boolean(deleteConfirmId)}
-        onClose={() => setDeleteConfirmId(null)}
-        onConfirm={handleDeleteConfirm}
-        title="Delete Transaction"
-        message="Are you sure you want to delete this transaction record? This will update your balances and budget metrics."
-        confirmText="Yes, Delete"
-        cancelText="Keep"
-        isDestructive={true}
       />
     </div>
   );
