@@ -7,12 +7,16 @@ interface TransactionGroupProps {
   date: string; // YYYY-MM-DD
   transactions: Transaction[];
   onSelectTransaction: (tx: Transaction) => void;
+  onEditTransaction: (tx: Transaction) => void;
+  onDeleteTransaction: (tx: Transaction) => void;
 }
 
 export const TransactionGroup: React.FC<TransactionGroupProps> = ({
   date,
   transactions,
   onSelectTransaction,
+  onEditTransaction,
+  onDeleteTransaction,
 }) => {
   // Calculate daily totals
   const dailySpent = transactions
@@ -58,6 +62,8 @@ export const TransactionGroup: React.FC<TransactionGroupProps> = ({
             key={tx.id}
             transaction={tx}
             onClick={() => onSelectTransaction(tx)}
+            onEdit={() => onEditTransaction(tx)}
+            onDelete={() => onDeleteTransaction(tx)}
           />
         ))}
       </div>
